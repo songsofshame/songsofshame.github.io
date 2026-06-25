@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songs of Shame — Duo Acoustique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0a08;
+    --bg2: #1a1008;
+    --cream: #f0e6c8;
+    --terra: #c85a35;
+    --terra-light: #d4754e;
+    --muted: #7a6a5a;
+    --text: #e8dcc8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO BANNER */
+  .hero {
+    position: relative;
+    width: 100%;
+    background: var(--bg);
+  }
+
+  .hero-banner {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-cta-bar {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 2.5rem 2rem;
+    background: var(--bg);
+    flex-wrap: wrap;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--terra);
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--terra-light); }
+
+  .btn-ghost {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 4rem;
+    margin: 0;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--terra);
+    opacity: 0.3;
+  }
+
+  .divider-ornament {
+    color: var(--terra);
+    font-size: 1.2rem;
+    opacity: 0.6;
+  }
+
+  /* VIDEO */
+  .section-video {
+    padding: 6rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--cream);
+    margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    background: var(--bg2);
+    border: 1px solid rgba(200,90,53,0.2);
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* ABOUT */
+  .section-about {
+    padding: 6rem 4rem;
+    background: var(--bg2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-text strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    padding: 0.35rem 0.85rem;
+    border: 1px solid rgba(200,90,53,0.4);
+    color: var(--terra-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-visual img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+    filter: contrast(1.05) brightness(0.9);
+    border: 1px solid rgba(200,90,53,0.2);
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    right: 12px;
+    bottom: 12px;
+    border: 1px solid rgba(200,90,53,0.2);
+    z-index: -1;
+  }
+
+  /* CONTACT */
+  .section-contact {
+    padding: 7rem 4rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-contact .section-title {
+    margin-bottom: 1rem;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--terra-light); }
+
+  .contact-link svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(200,90,53,0.15);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  footer a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  footer a:hover { color: var(--terra-light); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-banner { aspect-ratio: 16/9; }
+
+    .hero-cta-bar { padding: 1.5rem 1rem; gap: 1rem; }
+
+    .section-about {
+      grid-template-columns: 1fr;
+      padding: 4rem 1.5rem;
+      gap: 3rem;
+    }
+
+    .about-visual { order: -1; }
+
+    .section-video,
+    .section-contact,
+    .divider { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="banner-sos.png"
+       alt="Songs of Shame — Les chansons que vous aimez en cachette"
+       class="hero-banner">
+  <div class="hero-cta-bar">
+    <a href="#video" class="btn-primary">Nous écouter</a>
+    <a href="#contact" class="btn-ghost">Nous contacter</a>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding-top: 4rem;">
+  <div class="divider-line"></div>
+  <span class="divider-ornament">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- VIDEO -->
+<section class="section-video" id="video">
+  <p class="section-label">Live</p>
+  <h2 class="section-title">Nous voir jouer</h2>
+  <div class="video-wrapper">
+    <iframe
+      src="https://www.youtube.com/embed/b4ssMw668fI"
+      title="Songs of Shame — Live"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <span class="divider-ornament">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="section-about" id="about">
+  <div class="about-text">
+    <p class="section-label">Le projet</p>
+    <h2 class="section-title" style="text-align:left; margin-bottom: 1.5rem;">Deux guitares,<br>deux voix</h2>
+    <p>Songs of Shame réinterprète les <strong>incontournables des années 80, 90 et 2000</strong> dans un format acoustique intimiste — <em>les chansons que vous aimez en cachette</em>. Des boys bands aux Démons de Minuit, d'Indochine à Manau.</p>
+    <p>Un format léger, autonome techniquement, conçu pour s'adapter à n'importe quelle scène. Nous apportons notre propre sono — zéro contrainte logistique de votre côté.</p>
+    <div class="about-tags">
+      <span class="tag">Variété française</span>
+      <span class="tag">Pop internationale</span>
+      <span class="tag">Acoustique</span>
+      <span class="tag">Années 80–2000</span>
+      <span class="tag">Duo</span>
+    </div>
+  </div>
+  <div class="about-visual">
+    <img src="banner-sos.png"
+         alt="Songs of Shame"
+         style="aspect-ratio: 16/9;">
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding-top:0;">
+  <div class="divider-line"></div>
+  <span class="divider-ornament">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- CONTACT -->
+<section class="section-contact" id="contact">
+  <p class="section-label">Réservation</p>
+  <h2 class="section-title">On joue chez vous ?</h2>
+  <p class="contact-sub">Bars, cafés-concerts, événements privés, mariages — on s'adapte à votre format et votre ambiance.</p>
+
+  <div class="contact-links">
+    <a href="https://www.instagram.com/songs_of_shame/" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Instagram
+    </a>
+    <a href="https://www.youtube.com/channel/UCT8ItTnw6Sz2bx1Vxj8JLHQ" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      YouTube
+    </a>
+    <a href="https://linktr.ee/songsofshame" class="contact-link" target="_blank">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.953 15.066c-.08.163-.08.324-.08.486.08.517.528.897 1.052.897h6.15c.513 0 .961-.38 1.052-.897 0-.162 0-.323-.08-.486L13.2 9.375h2.23l-3.484-4.2-3.484 4.2h2.23l-2.74 5.691zm3.485-9.802l2.594 3.127h-1.527l2.666 5.533H9.829l2.666-5.533H10.97l2.468-3.127z"/></svg>
+      Linktree
+    </a>
+  </div>
+
+  <a href="https://linktr.ee/songsofshame" class="btn-primary" target="_blank" style="display:inline-block;">Tous nos liens</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Songs of Shame</span>
+  <span>Duo acoustique · Île-de-France</span>
+</footer>
+
+
+
+</body>
+</html>
